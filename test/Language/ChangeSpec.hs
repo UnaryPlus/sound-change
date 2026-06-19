@@ -16,8 +16,6 @@ import Language.Change
 
 import Language.Change.Quote (ch, chs)
 
-import Debug.Trace
-
 spec :: Spec
 spec = do
   describe "Language.Change.member" do
@@ -138,7 +136,6 @@ spec = do
         y > i / _                   // unconditional shift               
         |]
 
-      traceShowM change1
       applyChange change1 "uni" `shouldBe` "yni"
       applyChange change1 "yni" `shouldBe` "ini"
       applyChange change1 "esoki" `shouldBe` "eski"
