@@ -29,7 +29,7 @@ import Data.List (find, scanl')
 data PSet a = PSet (Set a) Bool
   deriving (Show)
 
--- | Test for membership in a 'PSet'.
+-- | Test for membership in a t'PSet'.
 --
 -- @
 -- member x (PSet set b) = 'Set.member' x set == b
@@ -37,15 +37,15 @@ data PSet a = PSet (Set a) Bool
 member :: Ord a => a -> PSet a -> Bool
 member x (PSet set b) = Set.member x set == b
 
--- | A single component of an 'Env'.
+-- | A single component of an t'Env'.
 data Pattern a
-  = One (PSet a)      -- ^ Matches one occurrence of a 'PSet' member.
-  | Optional (PSet a) -- ^ Matches zero or one occurences of a 'PSet' member.
-  | Many (PSet a)     -- ^ Matches zero or more occurences of a 'PSet' member.
+  = One (PSet a)      -- ^ Matches one occurrence of a t'PSet' member.
+  | Optional (PSet a) -- ^ Matches zero or one occurences of a t'PSet' member.
+  | Many (PSet a)     -- ^ Matches zero or more occurences of a t'PSet' member.
   deriving (Show)
 
 -- | An environment in which a phoneme (or in general, a value of type @a@), might occur.
--- An 'Env' is specified by two lists of patterns: the environment before the phoneme (ordered from nearest to farthest), and the environment after.
+-- An t'Env' is specified by two lists of patterns: the environment before the phoneme (ordered from nearest to farthest), and the environment after.
 data Env a = Env [Pattern a] [Pattern a] 
   deriving (Show)
 
@@ -71,7 +71,7 @@ testPatterns list = \case
       testPatterns list ps
     || testPatterns list (One set : Many set : ps)
 
--- | Match two lists of phonemes against an 'Env'.
+-- | Match two lists of phonemes against an t'Env'.
 testEnv :: Ord a => [a] -> [a] -> Env a -> Bool
 testEnv left right (Env psL psR) =
   testPatterns left psL && testPatterns right psR

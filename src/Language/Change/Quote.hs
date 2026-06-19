@@ -203,7 +203,7 @@ total :: Parser a -> Parser a
 total p = allowNewlines spaces >> (p <* M.eof)
 
 {-|
-Compile a sound change specification into a value of type 'Change' 'Char'.
+Compile a sound change specification into a value of type t'Change' 'Char'.
 
 Example:
 
@@ -285,7 +285,7 @@ ch = QuasiQuoter
   }
 
 {-|
-Compile a sequence of sound changes into a value of type @['Change' 'Char']@.
+Compile a sequence of sound changes into a value of type @[t'Change' 'Char']@.
 Each change is preceded by a bullet @*@. For example:
 
 @
@@ -298,7 +298,7 @@ changes = [chs|
   |]
 @
 
-For example, @'applyChanges' changes "ikt"@ would return @"içt"@.
+For example, @'Language.Change.applyChanges' changes "ikt"@ would return @"içt"@.
 -}
 
 chs :: QuasiQuoter
