@@ -1,6 +1,6 @@
 cabal-version:      2.4
 name:               sound-change
-version:            0.1.0.0
+version:            0.1.0.1
 author:             Owen Bechtel
 maintainer:         ombspring@gmail.com
 
@@ -55,7 +55,7 @@ library
     base >= 4.9.0.0 && < 5,
     containers >= 0.2.0.0 && < 0.9,
     syb >= 0.1.0.0 && < 0.8,
-    template-haskell >= 2.5.0.0 && < 2.23,
+    template-haskell >= 2.5.0.0 && < 2.25,
     megaparsec >= 9.0.0 && < 9.9,
     parser-combinators >= 0.4.0 && < 1.4,
     mtl >= 1.0 && < 2.4,
@@ -70,7 +70,7 @@ test-suite test
   other-modules: Language.ChangeSpec
 
   build-depends:
-    base, hspec, containers, sound-change
+    base, hspec, containers, sound-change == 0.1.0.1
 
   build-tool-depends:
     hspec-discover:hspec-discover
