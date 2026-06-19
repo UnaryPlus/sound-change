@@ -23,7 +23,7 @@ import qualified Data.Set as Set
 import qualified Data.Map as Map
 import Data.Set (Set)
 import Data.Map (Map)
-import Data.List (find, foldl', scanl')
+import Data.List (find, scanl')
 
 -- | A finite set, or the complement of a finite set.
 data PSet a = PSet (Set a) Bool
