@@ -1,6 +1,6 @@
 cabal-version:      2.4
 name:               sound-change
-version:            0.1.0.1
+version:            0.1.0.2
 author:             Owen Bechtel
 maintainer:         ombspring@gmail.com
 
@@ -70,7 +70,7 @@ test-suite test
   other-modules: Language.ChangeSpec
 
   build-depends:
-    base, hspec, containers, sound-change == 0.1.0.1
+    base, hspec, containers, sound-change == 0.1.0.2
 
   build-tool-depends:
     hspec-discover:hspec-discover
